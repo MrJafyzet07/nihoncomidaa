@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastronomía Japonesa | Sabor y Tradición</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #A52A2A;
+            --accent-color: #FFD700;
+            --background-color: #fff5f5;
+            --card-color: white;
+            --text-color: #333;
+            --text-light: #666;
+            --shadow-color: rgba(0,0,0,0.08);
+            --header-gradient: linear-gradient(135deg, rgba(139, 0, 0, 0.9), rgba(165, 42, 42, 0.9));
+            --nav-gradient: linear-gradient(135deg, #8B0000, #A52A2A);
+            --success-color: #2E8B57;
+            --warning-color: #FF9800;
+            --error-color: #DC143C;
+            --overlay: rgba(0, 0, 0, 0.7);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --border-radius: 16px;
+            --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-theme {
+            --primary-color: #FF6B6B;
+            --secondary-color: #C44569;
+            --accent-color: #FFD700;
+            --background-color: #121212;
+            --card-color: #1E1E1E;
+            --text-color: #E0E0E0;
+            --text-light: #B0B0B0;
+            --shadow-color: rgba(0,0,0,0.4);
+            --header-gradient: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(196, 69, 105, 0.9));
+            --nav-gradient: linear-gradient(135deg, #FF6B6B, #C44569);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box;
+        }
+        
+        body { 
+            background: var(--background-color); 
+            color: var(--text-color);
+            font-family: 'Noto Sans JP', 'Segoe UI', sans-serif;
+            line-height: 1.8; 
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Header con carrusel mejorado */
+        .header-container {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+        
+        .carousel {
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.645, 0.045, 0.355, 1);
+            height: 100%;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--header-gradient);
+        }
+        
+        .carousel-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            padding-top: 180px;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 180px 20px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .carousel-content h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 20px; 
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+        
+        .carousel-content p { 
+            font-size: 1.4rem; 
+            margin: 0 auto 30px; 
+            font-weight: 300;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #333;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            z-index: 3;
+            transition: var(--transition);
+        }
+        
+        .carousel-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .prev-btn {
+            left: 30px;
+        }
+        
+        .next-btn {
+            right: 30px;
+        }
+        
+        .carousel-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 3;
+        }
+        
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .dot.active {
+            background: var(--accent-color);
+            transform: scale(1.2);
+            border-color: white;
+        }
+        
+        /* Navbar mejorado */
+        nav {
+            background: var(--nav-gradient);
+            padding: 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            background: rgba(139, 0, 0, 0.95);
+        }
+        
+        .dark-theme nav {
+            background: rgba(255, 107, 107, 0.95);
+        }
+        
+        .menu-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 40px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.9rem;
+        }
+        
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 10px; 
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 1rem;
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        
+        nav a:hover { 
+            color: var(--accent-color); 
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+        
+        nav a.active {
+            color: var(--accent-color);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-info {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: 50px;
+        }
+        
+        .user-info:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .btn-login, .btn-logout {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+        
+        .btn-login:hover, .btn-logout:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        /* Modal de autenticación mejorado */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal-content {
+            background: var(--card-color);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            max-width: 450px;
+            width: 90%;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            transform: scale(0.9);
+            animation: modalOpen 0.4s ease-out forwards;
+        }
+        
+        @keyframes modalOpen {
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-modal:hover {
+            background: var(--background-color);
+            transform: rotate(90deg);
+        }
+        
+        .modal-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-color);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(0,0,0,0.1);
+            border-radius: 10px;
+            background: var(--background-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-submit:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Notificaciones toast */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 3000;
+        }
+        
+        .toast {
+            background: var(--card-color);
+            color: var(--text-color);
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(100%);
+            animation: slideIn 0.5s forwards;
+            max-width: 350px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        @keyframes slideIn {
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        .toast.success {
+            border-left-color: var(--success-color);
+        }
+        
+        .toast.error {
+            border-left-color: var(--error-color);
+        }
+        
+        .toast.warning {
+            border-left-color: var(--warning-color);
+        }
+        
+        /* Anuncio mejorado */
+        .ad-banner {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            margin: 40px auto;
+            border-radius: var(--border-radius);
+            max-width: 1200px;
+            box-shadow: var(--box-shadow);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .close-ad {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .close-ad:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+        
+        /* Juego interactivo mejorado */
+        .game-container {
+            background: var(--card-color);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin: 50px auto;
+            text-align: center;
+            max-width: 800px;
+            border: 2px solid rgba(139, 0, 0, 0.1);
+        }
+        
+        .game-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        
+        .game-instructions {
+            margin-bottom: 25px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .game-input-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .game-input {
+            padding: 15px 25px;
+            width: 300px;
+            border: 2px solid rgba(0,0,0,0.1);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background: var(--background-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+        
+        .game-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+        
+        .game-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+        
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .game-progress {
+            width: 100%;
+            height: 8px;
+            background: var(--background-color);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .game-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), var(--accent-color));
+            width: 100%;
+            transition: width 0.5s ease;
+        }
+        
+        /* E-commerce mejorado */
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 25px 15px 50px;
+            border: 2px solid rgba(0,0,0,0.1);
+            border-radius: 50px;
+            background: var(--background-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid rgba(0,0,0,0.1);
+            background: var(--background-color);
+            color: var(--text-color);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background: var(--card-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-name {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            min-height: 66px;
+        }
+        
+        .product-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .product-price-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .product-rating {
+            color: var(--accent-color);
+            font-size: 1rem;
+        }
+        
+        .product-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-add-to-cart, .btn-buy-now {
+            flex: 1;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-add-to-cart {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-buy-now {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-add-to-cart:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .btn-buy-now:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Carrito de compras mejorado */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 400px;
+            height: 100%;
+            background: var(--card-color);
+            box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+            z-index: 1500;
+            transition: right 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay);
+            z-index: 1499;
+            backdrop-filter: blur(3px);
+        }
+        
+        .cart-overlay.active {
+            display: block;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .cart-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-right: 20px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .quantity-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .cart-footer {
+            margin-top: auto;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 20px 0;
+            border-top: 2px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+        
+        .cart-empty i {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .cart-icon:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--error-color);
+            color: white;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Secciones adicionales */
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        
+        .section-intro h2 {
+            margin-bottom: 20px;
+        }
+        
+        .section-intro p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature-card {
+            background: var(--card-color);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Contador de visitas */
+        .visitor-counter {
+            background: var(--card-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin: 40px auto;
+            max-width: 300px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .visitor-counter h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Contenedor principal */
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 0 40px; 
+        }
+        
+        section { 
+            padding: 80px 0; 
+        }
+        
+        h2 { 
+            text-align: center; 
+            margin-bottom: 50px; 
+            color: var(--primary-color); 
+            font-size: 2.8rem; 
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        /* Tema switch */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 0;
+            gap: 15px;
+        }
+        
+        .theme-switch {
+            display: inline-block;
+            height: 38px;
+            position: relative;
+            width: 70px;
+        }
+        
+        .theme-switch input {
+            display:none;
+        }
+        
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            background-color: white;
+            bottom: 4px;
+            content: "";
+            height: 30px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 30px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(32px);
+        }
+        
+        .theme-label {
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+        
+        /* Botón flotante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Botón volver arriba */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--box-shadow);
+            z-index: 1000;
+            transition: var(--transition);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        /* Footer mejorado */
+        footer { 
+            background: linear-gradient(135deg, #1a1a1a, #2c2c2c); 
+            color: white; 
+            padding: 60px 0 30px; 
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+        
+        .footer-section p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .menu-bar {
+                padding: 15px 30px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .header-container {
+                height: 70vh;
+                min-height: 500px;
+            }
+            
+            .carousel-content {
+                padding-top: 150px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-content p {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 2.4rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 25px;
+            }
+            
+            .cart-sidebar {
+                width: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .carousel-content {
+                padding-top: 120px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 2rem;
+            }
+            
+            .carousel-content p {
+                font-size: 1.1rem;
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .menu-bar {
+                padding: 12px 20px;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--nav-gradient);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .user-actions {
+                gap: 10px;
+            }
+            
+            .btn-login, .btn-logout {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .shop-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-container {
+                max-width: 100%;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .back-to-top {
+                bottom: 80px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .header-container {
+                height: 50vh;
+                min-height: 350px;
+            }
+            
+            .carousel-content {
+                padding-top: 100px;
+            }
+            
+            .carousel-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .carousel-content p {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .menu-bar {
+                padding: 10px 15px;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 40px;
+            }
+            
+            .game-container {
+                padding: 25px;
+            }
+            
+            .game-title {
+                font-size: 1.8rem;
+            }
+            
+            .game-input-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-input {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 20px;
+            }
+            
+            .modal-content {
+                padding: 25px;
+            }
+        }
+        
+        /* Animaciones de entrada */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Estilos para el menú hamburguesa (solo móvil) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .menu-toggle:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón WhatsApp -->
+    <a href="https://wa.me/5491122334455" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Botón volver arriba -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <!-- Overlay del carrito -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    
+    <!-- Navbar -->
+    <nav id="mainNav">
+        <div class="menu-bar">
+            <div class="logo-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <div>
+                        <div class="logo-text">Nippon Delights</div>
+                        <div style="font-size: 0.8rem; opacity: 0.9;">日本食の魅力</div>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul id="navMenu">
+                <li><a href="#historia" class="active"><i class="fas fa-torii-gate"></i> Historia</a></li>
+                <li><a href="#platos"><i class="fas fa-utensils"></i> Platos</a></li>
+                <li><a href="#productos"><i class="fas fa-store"></i> Tienda</a></li>
+                <li><a href="#juego"><i class="fas fa-gamepad"></i> Juego</a></li>
+                <li><a href="#contacto"><i class="fas fa-address-book"></i> Contacto</a></li>
+            </ul>
+            
+            <div class="user-actions">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="userName">Invitado</span>
+                </div>
+                <button class="btn-login" id="btnLogin">Iniciar Sesión</button>
+                <button class="btn-logout" id="btnLogout" style="display: none;">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Carrusel de imágenes -->
+    <div class="header-container">
+        <div class="carousel" id="carousel">
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="carousel-content">
+                    <h1>Auténtica Gastronomía Japonesa</h1>
+                    <p>Descubre la armonía, tradición y belleza de una de las cocinas más refinadas del mundo. Cada plato es una obra de arte.</p>
+                    <a href="#productos" class="cta-button">Explorar Menú</a>
+                </div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1498654896293-37aacf113fd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="carousel-content">
+                    <h1>Sabor y Tradición Milenaria</h1>
+                    <p>Desde el período Jōmon hasta la actualidad, manteniendo su esencia fundamental y respeto por los ingredientes.</p>
+                    <a href="#historia" class="cta-button">Conocer Historia</a>
+                </div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="carousel-content">
+                    <h1>Ingredientes Frescos y Naturales</h1>
+                    <p>Respeto por los ingredientes naturales y presentación cuidadosa de cada plato. Calidad premium garantizada.</p>
+                    <a href="#platos" class="cta-button">Ver Platos</a>
+                </div>
+            </div>
+        </div>
+        
+        <button class="carousel-btn prev-btn" id="prevBtn">❮</button>
+        <button class="carousel-btn next-btn" id="nextBtn">❯</button>
+        
+        <div class="carousel-dots" id="carouselDots">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+            <div class="dot" data-index="2"></div>
+        </div>
+    </div>
+    
+    <!-- Anuncio -->
+    <div class="container">
+        <div class="ad-banner" id="adBanner">
+            <button class="close-ad" id="closeAd">✕</button>
+            <h3>🎉 ¡Oferta Especial de Lanzamiento! 🎉</h3>
+            <p>25% de descuento en tu primer pedido + Envío gratis. Usa el código: <strong>SUSHI25</strong></p>
+            <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.9;">Válido hasta el 30 de noviembre</p>
+        </div>
+    </div>
+    
+    <!-- Contador de visitas -->
+    <div class="container">
+        <div class="visitor-counter">
+            <h3><i class="fas fa-users"></i> Visitas Hoy</h3>
+            <div class="counter-number" id="visitorCount">0</div>
+            <p>Gracias por visitarnos</p>
+        </div>
+    </div>
+    
+    <!-- Sección de características -->
+    <section id="features">
+        <div class="container">
+            <div class="section-intro">
+                <h2>¿Por qué elegirnos?</h2>
+                <p>Descubre lo que hace especial a la gastronomía japonesa y por qué nuestros productos son únicos</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Ingredientes Frescos</h3>
+                    <p>Seleccionamos los mejores ingredientes frescos y de temporada para garantizar el máximo sabor y calidad.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Tradición Milenaria</h3>
+                    <p>Recetas transmitidas por generaciones, manteniendo la esencia y técnicas tradicionales japonesas.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Saludable y Equilibrado</h3>
+                    <p>Cada plato está cuidadosamente balanceado para ofrecer una experiencia nutritiva y deliciosa.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Envío Rápido</h3>
+                    <p>Entrega garantizada en menos de 45 minutos. Tu comida llegará caliente y en perfecto estado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tema switch -->
+    <div class="theme-switch-wrapper">
+        <span class="theme-label"><i class="fas fa-sun"></i> Claro</span>
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider"></div>
+        </label>
+        <span class="theme-label"><i class="fas fa-moon"></i> Oscuro</span>
+    </div>
+    
+    <!-- Juego interactivo mejorado -->
+    <section id="juego">
+        <div class="container">
+            <div class="game-container">
+                <h2 class="game-title"><i class="fas fa-gamepad"></i> Adivina el Plato Japonés</h2>
+                <p class="game-instructions">Adivina el plato japonés secreto. Tienes 5 intentos. Pista: Es un plato popular de la región de Kanto.</p>
+                
+                <div class="game-progress">
+                    <div class="game-progress-bar" id="gameProgress" style="width: 100%"></div>
+                </div>
+                
+                <div class="game-input-container">
+                    <input type="text" class="game-input" id="gameInput" placeholder="Escribe tu respuesta aquí...">
+                    <button class="game-btn" id="gameBtn">Adivinar <i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="game-hint" id="gameHint" style="margin: 15px 0; color: var(--text-light); font-style: italic;"></div>
+                
+                <div class="game-result" id="gameResult"></div>
+                
+                <div style="margin-top: 25px;">
+                    <button class="game-btn" id="hintBtn" style="background: var(--warning-color); margin-right: 10px;">Pista</button>
+                    <button class="game-btn" id="resetGameBtn" style="background: var(--text-light);">Reiniciar Juego</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de productos (E-commerce mejorado) -->
+    <section id="productos">
+        <div class="container">
+            <div class="shop-header">
+                <h2>🍱 Nuestros Productos Destacados</h2>
+                
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Buscar productos...">
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="sushi">Sushi</button>
+                    <button class="filter-btn" data-filter="ramen">Ramen</button>
+                    <button class="filter-btn" data-filter="entradas">Entradas</button>
+                    <button class="filter-btn" data-filter="especiales">Especiales</button>
+                </div>
+            </div>
+            
+            <div class="product-grid" id="productGrid">
+                <!-- Los productos se cargan dinámicamente -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn-submit" id="loadMoreBtn" style="width: auto; padding: 15px 40px;">Cargar Más Productos</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Carrito de compras mejorado -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title"><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Los productos del carrito se agregarán aquí -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">$0.00</span>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input type="text" id="discountCode" placeholder="Código de descuento" style="flex: 1; padding: 12px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1);">
+                <button class="game-btn" id="applyDiscount" style="padding: 12px 20px;">Aplicar</button>
+            </div>
+            
+            <button class="checkout-btn" id="checkoutBtn"><i class="fas fa-lock"></i> Proceder al Pago</button>
+            
+            <div style="text-align: center; margin-top: 20px; color: var(--text-light); font-size: 0.9rem;">
+                <p><i class="fas fa-shield-alt"></i> Pago seguro • Envío gratis desde $50</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de autenticación -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeAuthModal">✕</span>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="login">Iniciar Sesión</button>
+                <button class="tab-btn" data-tab="register">Registrarse</button>
+            </div>
+            
+            <div class="tab-content active" id="loginTab">
+                <h3 style="text-align: center; margin-bottom: 25px; color: var(--primary-color);">Bienvenido de nuevo</h3>
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                    <input type="email" id="loginEmail" placeholder="tu@email.com">
+                    <div class="form-error" id="loginEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="Tu contraseña">
+                    <div class="form-error" id="loginPasswordError"></div>
+                </div>
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <a href="#" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">¿Olvidaste tu contraseña?</a>
+                </div>
+                <button class="btn-submit" id="loginBtn">Iniciar Sesión</button>
+                <div class="form-success" id="loginSuccess"></div>
+                
+                <div style="text-align: center; margin-top: 20px; color: var(--text-light);">
+                    <p>O inicia sesión con:</p>
+                    <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
+                        <button style="padding: 12px 20px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); background: var(--background-color); cursor: pointer;">
+                            <i class="fab fa-google" style="color: #DB4437;"></i>
+                        </button>
+                        <button style="padding: 12px 20px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); background: var(--background-color); cursor: pointer;">
+                            <i class="fab fa-facebook" style="color: #4267B2;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="registerTab">
+                <h3 style="text-align: center; margin-bottom: 25px; color: var(--primary-color);">Crear Cuenta</h3>
+                <div class="form-group">
+                    <label for="registerName"><i class="fas fa-user"></i> Nombre Completo</label>
+                    <input type="text" id="registerName" placeholder="Tu nombre completo">
+                    <div class="form-error" id="registerNameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                    <input type="email" id="registerEmail" placeholder="tu@email.com">
+                    <div class="form-error" id="registerEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" id="registerPassword" placeholder="Mínimo 8 caracteres">
+                    <div class="form-error" id="registerPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword"><i class="fas fa-lock"></i> Confirmar Contraseña</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Repite tu contraseña">
+                    <div class="form-error" id="registerConfirmPasswordError"></div>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="termsCheckbox" style="width: auto;">
+                    <label for="termsCheckbox" style="margin: 0; font-weight: normal; font-size: 0.9rem;">
+                        Acepto los <a href="#" style="color: var(--primary-color);">términos y condiciones</a>
+                    </label>
+                </div>
+                <button class="btn-submit" id="registerBtn">Crear Cuenta</button>
+                <div class="form-success" id="registerSuccess"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Footer mejorado -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Nippon Delights</h3>
+                <p>Descubre la armonía, tradición y belleza de una de las cocinas más refinadas del mundo. Ofrecemos los mejores platos tradicionales con ingredientes frescos y auténticos.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#historia"><i class="fas fa-chevron-right"></i> Historia</a></li>
+                    <li><a href="#platos"><i class="fas fa-chevron-right"></i> Platos Tradicionales</a></li>
+                    <li><a href="#productos"><i class="fas fa-chevron-right"></i> Tienda Online</a></li>
+                    <li><a href="#juego"><i class="fas fa-chevron-right"></i> Juego Interactivo</a></li>
+                    <li><a href="#contacto"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p><strong>Lunes - Viernes:</strong> 11:00 - 23:00</p>
+                <p><strong>Sábados:</strong> 12:00 - 00:00</p>
+                <p><strong>Domingos:</strong> 12:00 - 22:00</p>
+                <h3 style="margin-top: 30px;">Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Calle Japón 123, Ciudad</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                <p><i class="fas fa-envelope"></i> info@nippondelights.com</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Suscríbete para recibir ofertas exclusivas y novedades sobre gastronomía japonesa.</p>
+                <div style="margin-top: 20px;">
+                    <input type="email" placeholder="Tu email" style="width: 100%; padding: 12px; border-radius: 8px; border: none; margin-bottom: 10px;">
+                    <button class="btn-submit" style="width: 100%;">Suscribirse</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Nippon Delights. Todos los derechos reservados. | Gastronomía Japonesa</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Diseñado con <i class="fas fa-heart" style="color: #ff4757;"></i> para amantes de la comida japonesa</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== SISTEMA DE NOTIFICACIONES TOAST ====================
+        class Toast {
+            static show(message, type = 'info', duration = 4000) {
+                const toastContainer = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <div>${message}</div>
+                `;
+                
+                toastContainer.appendChild(toast);
+                
+                // Remover toast después de la duración
+                setTimeout(() => {
+                    toast.style.animation = 'slideIn 0.5s reverse forwards';
+                    setTimeout(() => toast.remove(), 500);
+                }, duration);
+            }
+        }
+
+        // ==================== BASE DE DATOS MEJORADA ====================
+        class Database {
+            constructor() {
+                this.users = JSON.parse(localStorage.getItem('users')) || [];
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+                this.cart = JSON.parse(localStorage.getItem('cart')) || [];
+                this.products = this.getDefaultProducts();
+                this.visitorCount = parseInt(localStorage.getItem('visitorCount')) || 0;
+                
+                // Incrementar contador de visitas
+                this.incrementVisitorCount();
+            }
+            
+            incrementVisitorCount() {
+                this.visitorCount++;
+                localStorage.setItem('visitorCount', this.visitorCount.toString());
+                document.getElementById('visitorCount').textContent = this.visitorCount;
+            }
+            
+            getDefaultProducts() {
+                return [
+                    {
+                        id: 1,
+                        name: "🍣 Sushi Variado Premium",
+                        description: "Selección de 25 piezas de sushi fresco: salmón, atún, camarón, anguila y vegetales. Incluye salsa de soja, wasabi y jengibre.",
+                        price: 29.99,
+                        image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                        category: "sushi",
+                        rating: 4.9,
+                        stock: 15,
+                        badges: ["Popular", "Nuevo"]
+                    },
+                    {
+                        id: 2,
+                        name: "🍜 Ramen Tonkotsu Deluxe",
+                        description: "Caldo de cerdo cocido por 12 horas, fideos artesanales, chashu, huevo marinado, nori y vegetales frescos.",
+                        price: 18.50,
+                        image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                        category: "ramen",
+                        rating: 4.7,
+                        stock: 20,
+                        badges: ["Recomendado"]
+                    },
+                    {
+                        id: 3,
+                        name: "🍢 Yakitori Mix Especial",
+                        description: "10 brochetas de pollo a la parrilla con diferentes salsas: tare, teriyaki y sal. Incluye verduras a la parrilla.",
+                        price: 24.99,
+                        image: "https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                        category: "entradas",
+                        rating: 4.8,
+                        stock: 12,
+                        badges: ["Especial"]
+                    },
+                    {
+                        id: 4,
+                        name: "🥞 Okonomiyaki Osaka",
+                        description: "Panqueque japonés estilo Osaka con repollo, cerdo, camarones, calamar y salsa especial okonomiyaki.",
+                        price: 16.75,
+                        image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                        category: "especiales",
+                        rating: 4.6,
+                        stock: 18,
+                        badges: ["Tradicional"]
+                    },
+                    {
+                        id: 5,
+                        name: "🍱 Bento Box Ejecutivo",
+                        description: "Caja bento con arroz, tempura, sashimi, ensalada y fruta. Opción vegetariana disponible.",
+                        price: 22.50,
+                        image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                        category: "especiales",
+                        rating: 4.8,
+                        stock: 25,
+                        badges: ["Completo"]
+                    },
+                    {
+                        id: 6,
+                        name: "🐟 Sashimi de Salmón",
+                        description: "Finas láminas de salmón fresco de primera calidad, servido con wasabi, jengibre y salsa de soja.",
+                        price: 19.99,
+                        image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                        category: "sushi",
+                        rating: 4.9,
+                        stock: 10,
+                        badges: ["Premium"]
+                    },
+                    {
+                        id: 7,
+                        name: "🍙 Onigiri Trio",
+                        description: "Tres onigiri (bolas de arroz) con diferentes rellenos: salmón, atún y ciruela encurtida.",
+                        price: 12.99,
+                        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                        category: "entradas",
+                        rating: 4.5,
+                        stock: 30,
+                        badges: ["Snack"]
+                    },
+                    {
+                        id: 8,
+                        name: "🥟 Gyozas Caseras",
+                        description: "6 empanadillas japonesas rellenas de cerdo y verduras, fritas y al vapor, con salsa dipping.",
+                        price: 14.50,
+                        image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                        category: "entradas",
+                        rating: 4.7,
+                        stock: 22,
+                        badges: ["Casero"]
+                    }
+                ];
+            }
+            
+            saveUsers() {
+                localStorage.setItem('users', JSON.stringify(this.users));
+            }
+            
+            saveCurrentUser() {
+                localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+            }
+            
+            saveCart() {
+                localStorage.setItem('cart', JSON.stringify(this.cart));
+            }
+            
+            registerUser(name, email, password) {
+                if (this.users.find(user => user.email === email)) {
+                    return { success: false, message: 'El email ya está registrado' };
+                }
+                
+                const newUser = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    password,
+                    isAdmin: false,
+                    createdAt: new Date().toISOString(),
+                    avatarColor: this.getRandomColor(),
+                    orders: []
+                };
+                
+                this.users.push(newUser);
+                this.saveUsers();
+                Toast.show('¡Cuenta creada exitosamente!', 'success');
+                return { success: true, user: newUser };
+            }
+            
+            getRandomColor() {
+                const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            loginUser(email, password) {
+                const user = this.users.find(user => user.email === email && user.password === password);
+                if (user) {
+                    this.currentUser = user;
+                    this.saveCurrentUser();
+                    Toast.show(`¡Bienvenido, ${user.name}!`, 'success');
+                    return { success: true, user };
+                }
+                return { success: false, message: 'Credenciales incorrectas' };
+            }
+            
+            logoutUser() {
+                this.currentUser = null;
+                this.saveCurrentUser();
+                Toast.show('Sesión cerrada exitosamente', 'info');
+            }
+            
+            addToCart(product) {
+                const existingItem = this.cart.find(item => item.id === product.id);
+                if (existingItem) {
+                    if (existingItem.quantity >= product.stock) {
+                        Toast.show('Stock máximo alcanzado', 'warning');
+                        return;
+                    }
+                    existingItem.quantity += 1;
+                } else {
+                    this.cart.push({ ...product, quantity: 1 });
+                }
+                this.saveCart();
+                Toast.show(`${product.name} añadido al carrito`, 'success');
+            }
+            
+            removeFromCart(productId) {
+                this.cart = this.cart.filter(item => item.id !== productId);
+                this.saveCart();
+            }
+            
+            updateQuantity(productId, quantity) {
+                const item = this.cart.find(item => item.id === productId);
+                if (item) {
+                    item.quantity = quantity;
+                    if (quantity <= 0) {
+                        this.removeFromCart(productId);
+                    }
+                    this.saveCart();
+                }
+            }
+            
+            clearCart() {
+                this.cart = [];
+                this.saveCart();
+            }
+            
+            getCartTotal() {
+                return this.cart.reduce((total, item) => {
+                    return total + (item.price * item.quantity);
+                }, 0);
+            }
+            
+            getProductsByCategory(category) {
+                if (category === 'all') return this.products;
+                return this.products.filter(product => product.category === category);
+            }
+            
+            searchProducts(query) {
+                query = query.toLowerCase();
+                return this.products.filter(product => 
+                    product.name.toLowerCase().includes(query) || 
+                    product.description.toLowerCase().includes(query)
+                );
+            }
+        }
+
+        // ==================== INICIALIZACIÓN ====================
+        const db = new Database();
+        
+        // ==================== CARRUSEL MEJORADO ====================
+        class Carousel {
+            constructor() {
+                this.currentSlide = 0;
+                this.slides = document.querySelectorAll('.carousel-slide');
+                this.dots = document.querySelectorAll('.dot');
+                this.totalSlides = this.slides.length;
+                this.interval = null;
+                
+                this.init();
+            }
+            
+            init() {
+                document.getElementById('nextBtn').addEventListener('click', () => this.next());
+                document.getElementById('prevBtn').addEventListener('click', () => this.prev());
+                
+                this.dots.forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        const index = parseInt(dot.getAttribute('data-index'));
+                        this.goToSlide(index);
+                    });
+                });
+                
+                this.startAutoSlide();
+                
+                // Pausar autoplay al interactuar
+                document.querySelector('.header-container').addEventListener('mouseenter', () => this.stopAutoSlide());
+                document.querySelector('.header-container').addEventListener('mouseleave', () => this.startAutoSlide());
+            }
+            
+            showSlide(index) {
+                if (index >= this.totalSlides) this.currentSlide = 0;
+                else if (index < 0) this.currentSlide = this.totalSlides - 1;
+                else this.currentSlide = index;
+                
+                const carousel = document.getElementById('carousel');
+                carousel.style.transform = `translateX(-${this.currentSlide * 100}%)`;
+                
+                this.dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === this.currentSlide);
+                });
+            }
+            
+            next() {
+                this.showSlide(this.currentSlide + 1);
+            }
+            
+            prev() {
+                this.showSlide(this.currentSlide - 1);
+            }
+            
+            goToSlide(index) {
+                this.showSlide(index);
+            }
+            
+            startAutoSlide() {
+                this.stopAutoSlide();
+                this.interval = setInterval(() => this.next(), 6000);
+            }
+            
+            stopAutoSlide() {
+                if (this.interval) {
+                    clearInterval(this.interval);
+                    this.interval = null;
+                }
+            }
+        }
+
+        // ==================== SISTEMA DE JUEGO MEJORADO ====================
+        class Game {
+            constructor() {
+                this.secretDish = "sushi";
+                this.maxAttempts = 5;
+                this.attempts = this.maxAttempts;
+                this.hints = [
+                    "Es un plato frío",
+                    "Se sirve con arroz",
+                    "Contiene pescado crudo",
+                    "Se come con wasabi y soja",
+                    "Es muy popular internacionalmente"
+                ];
+                this.hintIndex = 0;
+                
+                this.init();
+            }
+            
+            init() {
+                document.getElementById('gameBtn').addEventListener('click', () => this.checkGuess());
+                document.getElementById('hintBtn').addEventListener('click', () => this.showHint());
+                document.getElementById('resetGameBtn').addEventListener('click', () => this.resetGame());
+                document.getElementById('gameInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.checkGuess();
+                });
+                
+                this.updateProgress();
+            }
+            
+            checkGuess() {
+                const guess = document.getElementById('gameInput').value.toLowerCase().trim();
+                const resultDiv = document.getElementById('gameResult');
+                
+                if (!guess) {
+                    Toast.show('Por favor, escribe una respuesta', 'warning');
+                    return;
+                }
+                
+                if (this.attempts <= 0) {
+                    resultDiv.innerHTML = `<span style="color: var(--error-color);">¡Se acabaron los intentos! El plato era: <strong>${this.secretDish}</strong></span>`;
+                    return;
+                }
+                
+                this.attempts--;
+                
+                if (guess === this.secretDish) {
+                    resultDiv.innerHTML = `<span style="color: var(--success-color);">¡Correcto! 🎉 Has adivinado el plato secreto. ¡Eres un experto en gastronomía japonesa!</span>`;
+                    Toast.show('¡Felicidades! Has ganado el juego', 'success');
+                    this.attempts = 0;
+                } else {
+                    if (this.attempts > 0) {
+                        resultDiv.innerHTML = `<span style="color: var(--warning-color);">Incorrecto. Te quedan ${this.attempts} intento(s).</span>`;
+                    } else {
+                        resultDiv.innerHTML = `<span style="color: var(--error-color);">¡Se acabaron los intentos! El plato era: <strong>${this.secretDish}</strong></span>`;
+                    }
+                }
+                
+                this.updateProgress();
+                document.getElementById('gameInput').value = '';
+            }
+            
+            showHint() {
+                if (this.hintIndex < this.hints.length) {
+                    document.getElementById('gameHint').textContent = `Pista ${this.hintIndex + 1}: ${this.hints[this.hintIndex]}`;
+                    this.hintIndex++;
+                    Toast.show('Pista revelada', 'info');
+                } else {
+                    Toast.show('No hay más pistas disponibles', 'warning');
+                }
+            }
+            
+            resetGame() {
+                this.attempts = this.maxAttempts;
+                this.hintIndex = 0;
+                document.getElementById('gameInput').value = '';
+                document.getElementById('gameResult').textContent = '';
+                document.getElementById('gameHint').textContent = '';
+                this.updateProgress();
+                Toast.show('Juego reiniciado', 'info');
+            }
+            
+            updateProgress() {
+                const progress = (this.attempts / this.maxAttempts) * 100;
+                document.getElementById('gameProgress').style.width = `${progress}%`;
+            }
+        }
+
+        // ==================== SISTEMA DE PRODUCTOS ====================
+        class ProductSystem {
+            constructor() {
+                this.currentFilter = 'all';
+                this.displayedProducts = 4;
+                this.init();
+            }
+            
+            init() {
+                this.renderProducts();
+                
+                // Eventos de filtrado
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        this.currentFilter = btn.getAttribute('data-filter');
+                        this.displayedProducts = 4;
+                        this.renderProducts();
+                    });
+                });
+                
+                // Evento de búsqueda
+                document.getElementById('searchInput').addEventListener('input', (e) => {
+                    this.filterProducts(e.target.value);
+                });
+                
+                // Evento de cargar más productos
+                document.getElementById('loadMoreBtn').addEventListener('click', () => {
+                    this.displayedProducts += 4;
+                    this.renderProducts();
+                });
+                
+                // Renderizar productos iniciales
+                this.renderProducts();
+            }
+            
+            filterProducts(query) {
+                const filtered = db.searchProducts(query);
+                this.renderProducts(filtered);
+            }
+            
+            renderProducts(products = null) {
+                const productGrid = document.getElementById('productGrid');
+                const productsToShow = products || db.getProductsByCategory(this.currentFilter);
+                const visibleProducts = productsToShow.slice(0, this.displayedProducts);
+                
+                productGrid.innerHTML = '';
+                
+                if (visibleProducts.length === 0) {
+                    productGrid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-light);">
+                            <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <h3>No se encontraron productos</h3>
+                            <p>Intenta con otros términos de búsqueda</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                visibleProducts.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card fade-in';
+                    
+                    productCard.innerHTML = `
+                        ${product.badges.map(badge => `<span class="product-badge">${badge}</span>`).join('')}
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-stats">
+                                <span><i class="fas fa-star"></i> ${product.rating}</span>
+                                <span><i class="fas fa-box"></i> ${product.stock} disponibles</span>
+                            </div>
+                            <div class="product-price-container">
+                                <div class="product-price">$${product.price.toFixed(2)}</div>
+                                <div class="product-rating">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5-Math.floor(product.rating))}</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-add-to-cart" data-id="${product.id}">
+                                    <i class="fas fa-cart-plus"></i> Añadir
+                                </button>
+                                <button class="btn-buy-now" data-id="${product.id}">
+                                    <i class="fas fa-bolt"></i> Comprar
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    productGrid.appendChild(productCard);
+                });
+                
+                // Agregar event listeners a los botones de producto
+                setTimeout(() => {
+                    document.querySelectorAll('.btn-add-to-cart').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const productId = parseInt(btn.getAttribute('data-id'));
+                            const product = db.products.find(p => p.id === productId);
+                            if (product) {
+                                db.addToCart(product);
+                                updateCart();
+                            }
+                        });
+                    });
+                    
+                    document.querySelectorAll('.btn-buy-now').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const productId = parseInt(btn.getAttribute('data-id'));
+                            const product = db.products.find(p => p.id === productId);
+                            if (product) {
+                                db.clearCart();
+                                db.addToCart(product);
+                                updateCart();
+                                cartSidebar.classList.add('open');
+                                cartOverlay.classList.add('active');
+                            }
+                        });
+                    });
+                    
+                    // Animar elementos
+                    this.animateElements();
+                }, 100);
+                
+                // Mostrar/ocultar botón de cargar más
+                document.getElementById('loadMoreBtn').style.display = 
+                    this.displayedProducts < productsToShow.length ? 'block' : 'none';
+            }
+            
+            animateElements() {
+                const elements = document.querySelectorAll('.fade-in');
+                elements.forEach(el => {
+                    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            }
+        }
+
+        // ==================== SISTEMA DE CARRITO MEJORADO ====================
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotalPrice = document.getElementById('cartTotalPrice');
+            
+            cartItems.innerHTML = '';
+            
+            if (db.cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Agrega productos para continuar</p>
+                    </div>
+                `;
+                cartCount.textContent = '0';
+                cartTotalPrice.textContent = '$0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            db.cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                        <div class="cart-quantity">
+                            <button class="quantity-btn" data-id="${item.id}" data-action="decrease">-</button>
+                            <span style="min-width: 30px; text-align: center;">${item.quantity}</span>
+                            <button class="quantity-btn" data-id="${item.id}" data-action="increase">+</button>
+                            <button class="quantity-btn" data-id="${item.id}" data-action="remove" style="background: var(--error-color); margin-left: 10px;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div style="color: var(--primary-color); font-weight: 600; margin-top: 5px;">
+                            Total: $${itemTotal.toFixed(2)}
+                        </div>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotalPrice.textContent = `$${total.toFixed(2)}`;
+            cartCount.textContent = db.cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Agregar event listeners a los botones del carrito
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const action = this.getAttribute('data-action');
+                    const item = db.cart.find(item => item.id === productId);
+                    
+                    if (item) {
+                        if (action === 'increase') {
+                            db.updateQuantity(productId, item.quantity + 1);
+                        } else if (action === 'decrease') {
+                            db.updateQuantity(productId, item.quantity - 1);
+                        } else if (action === 'remove') {
+                            db.removeFromCart(productId);
+                            Toast.show('Producto eliminado del carrito', 'info');
+                        }
+                        updateCart();
+                    }
+                });
+            });
+        }
+
+        // ==================== SISTEMA DE AUTENTICACIÓN ====================
+        function updateUserStatus() {
+            const userName = document.getElementById('userName');
+            const userAvatar = document.getElementById('userAvatar');
+            const btnLogin = document.getElementById('btnLogin');
+            const btnLogout = document.getElementById('btnLogout');
+            
+            if (db.currentUser) {
+                userName.textContent = db.currentUser.name;
+                userAvatar.innerHTML = `<span style="color: #333;">${db.currentUser.name.charAt(0)}</span>`;
+                userAvatar.style.background = db.currentUser.avatarColor;
+                btnLogin.style.display = 'none';
+                btnLogout.style.display = 'block';
+            } else {
+                userName.textContent = 'Invitado';
+                userAvatar.innerHTML = '<i class="fas fa-user"></i>';
+                userAvatar.style.background = '';
+                btnLogin.style.display = 'block';
+                btnLogout.style.display = 'none';
+            }
+        }
+
+        // ==================== INICIALIZACIÓN DE COMPONENTES ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializar componentes
+            const carousel = new Carousel();
+            const game = new Game();
+            const productSystem = new ProductSystem();
+            
+            // Actualizar estado inicial
+            updateUserStatus();
+            updateCart();
+            
+            // ==================== MANEJO DEL TEMA OSCURO ====================
+            const toggleSwitch = document.querySelector('#checkbox');
+            const currentTheme = localStorage.getItem('theme');
+            
+            if (currentTheme === 'dark') {
+                document.documentElement.classList.add('dark-theme');
+                toggleSwitch.checked = true;
+            }
+            
+            toggleSwitch.addEventListener('change', function(e) {
+                if (e.target.checked) {
+                    document.documentElement.classList.add('dark-theme');
+                    localStorage.setItem('theme', 'dark');
+                    Toast.show('Tema oscuro activado', 'info');
+                } else {
+                    document.documentElement.classList.remove('dark-theme');
+                    localStorage.setItem('theme', 'light');
+                    Toast.show('Tema claro activado', 'info');
+                }
+            });
+            
+            // ==================== MENÚ HAMBURGUESA ====================
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Cerrar menú al hacer clic en un enlace
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('show');
+                });
+            });
+            
+            // ==================== ANUNCIO ====================
+            document.getElementById('closeAd').addEventListener('click', function() {
+                document.getElementById('adBanner').style.display = 'none';
+                Toast.show('Anuncio cerrado', 'info');
+            });
+            
+            // ==================== MODAL DE AUTENTICACIÓN ====================
+            const authModal = document.getElementById('authModal');
+            const closeAuthModal = document.getElementById('closeAuthModal');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const btnLogin = document.getElementById('btnLogin');
+            const btnLogout = document.getElementById('btnLogout');
+            
+            btnLogin.addEventListener('click', () => {
+                authModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeAuthModal.addEventListener('click', () => {
+                authModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                clearFormErrors();
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === authModal) {
+                    authModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                    clearFormErrors();
+                }
+            });
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tab = this.getAttribute('data-tab');
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    document.getElementById(tab + 'Tab').classList.add('active');
+                });
+            });
+            
+            // ==================== FORMULARIO DE LOGIN ====================
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                clearFormErrors();
+                
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value.trim();
+                let isValid = true;
+                
+                if (!email) {
+                    showError('loginEmailError', 'El email es requerido');
+                    isValid = false;
+                }
+                
+                if (!password) {
+                    showError('loginPasswordError', 'La contraseña es requerida');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    const result = db.loginUser(email, password);
+                    if (result.success) {
+                        showSuccess('loginSuccess', '¡Inicio de sesión exitoso!');
+                        updateUserStatus();
+                        setTimeout(() => {
+                            authModal.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                            clearFormErrors();
+                        }, 1500);
+                    } else {
+                        showError('loginPasswordError', result.message);
+                    }
+                }
+            });
+            
+            // ==================== FORMULARIO DE REGISTRO ====================
+            document.getElementById('registerBtn').addEventListener('click', function() {
+                clearFormErrors();
+                
+                const name = document.getElementById('registerName').value.trim();
+                const email = document.getElementById('registerEmail').value.trim();
+                const password = document.getElementById('registerPassword').value.trim();
+                const confirmPassword = document.getElementById('registerConfirmPassword').value.trim();
+                const termsAccepted = document.getElementById('termsCheckbox').checked;
+                
+                let isValid = true;
+                
+                if (!name) {
+                    showError('registerNameError', 'El nombre es requerido');
+                    isValid = false;
+                }
+                
+                if (!email) {
+                    showError('registerEmailError', 'El email es requerido');
+                    isValid = false;
+                } else if (!/\S+@\S+\.\S+/.test(email)) {
+                    showError('registerEmailError', 'Email inválido');
+                    isValid = false;
+                }
+                
+                if (!password) {
+                    showError('registerPasswordError', 'La contraseña es requerida');
+                    isValid = false;
+                } else if (password.length < 8) {
+                    showError('registerPasswordError', 'Mínimo 8 caracteres');
+                    isValid = false;
+                }
+                
+                if (!confirmPassword) {
+                    showError('registerConfirmPasswordError', 'Confirma tu contraseña');
+                    isValid = false;
+                } else if (password !== confirmPassword) {
+                    showError('registerConfirmPasswordError', 'Las contraseñas no coinciden');
+                    isValid = false;
+                }
+                
+                if (!termsAccepted) {
+                    Toast.show('Debes aceptar los términos y condiciones', 'warning');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    const result = db.registerUser(name, email, password);
+                    if (result.success) {
+                        showSuccess('registerSuccess', '¡Registro exitoso! Ahora puedes iniciar sesión');
+                        setTimeout(() => {
+                            tabBtns[0].click();
+                            document.getElementById('loginEmail').value = email;
+                            document.getElementById('loginPassword').value = '';
+                        }, 1500);
+                    } else {
+                        showError('registerEmailError', result.message);
+                    }
+                }
+            });
+            
+            // ==================== CERRAR SESIÓN ====================
+            btnLogout.addEventListener('click', function() {
+                db.logoutUser();
+                updateUserStatus();
+            });
+            
+            // ==================== CARRITO DE COMPRAS ====================
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartIcon = document.getElementById('cartIcon');
+            const closeCart = document.getElementById('closeCart');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const applyDiscount = document.getElementById('applyDiscount');
+            
+            cartIcon.addEventListener('click', function() {
+                cartSidebar.classList.add('open');
+                cartOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeCart.addEventListener('click', function() {
+                cartSidebar.classList.remove('open');
+                cartOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            cartOverlay.addEventListener('click', function() {
+                cartSidebar.classList.remove('open');
+                this.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            checkoutBtn.addEventListener('click', function() {
+                if (db.cart.length === 0) {
+                    Toast.show('Tu carrito está vacío', 'warning');
+                    return;
+                }
+                
+                if (!db.currentUser) {
+                    Toast.show('Por favor, inicia sesión para continuar', 'warning');
+                    authModal.style.display = 'flex';
+                    cartSidebar.classList.remove('open');
+                    cartOverlay.classList.remove('active');
+                    return;
+                }
+                
+                const total = db.getCartTotal();
+                const orderNumber = 'ORD-' + Date.now().toString().slice(-8);
+                
+                Toast.show(`¡Compra exitosa! Orden #${orderNumber}`, 'success');
+                
+                // Simular proceso de pago
+                setTimeout(() => {
+                    db.clearCart();
+                    updateCart();
+                    cartSidebar.classList.remove('open');
+                    cartOverlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    
+                    // Mostrar recibo
+                    alert(`¡Gracias por tu compra, ${db.currentUser.name}!\n\nOrden #${orderNumber}\nTotal: $${total.toFixed(2)}\n\nTu pedido estará listo en 30 minutos.`);
+                }, 1000);
+            });
+            
+            applyDiscount.addEventListener('click', function() {
+                const code = document.getElementById('discountCode').value.trim().toUpperCase();
+                if (code === 'SUSHI25') {
+                    Toast.show('¡Descuento aplicado! 25% de descuento', 'success');
+                } else {
+                    Toast.show('Código inválido', 'error');
+                }
+            });
+            
+            // ==================== BOTÓN VOLVER ARRIBA ====================
+            const backToTop = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.classList.remove('show');
+                }
+                
+                // Animar elementos al hacer scroll
+                productSystem.animateElements();
+            });
+            
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // ==================== NAVEGACIÓN SUAVE ====================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        // Actualizar menú activo
+                        document.querySelectorAll('nav a').forEach(a => {
+                            a.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // Desplazamiento suave
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // ==================== FUNCIONES AUXILIARES ====================
+            function clearFormErrors() {
+                document.querySelectorAll('.form-error').forEach(error => {
+                    error.textContent = '';
+                    error.style.display = 'none';
+                });
+                document.querySelectorAll('.form-success').forEach(success => {
+                    success.textContent = '';
+                    success.style.display = 'none';
+                });
+            }
+            
+            function showError(elementId, message) {
+                const element = document.getElementById(elementId);
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+            
+            function showSuccess(elementId, message) {
+                const element = document.getElementById(elementId);
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+            
+            // ==================== ANIMACIÓN INICIAL ====================
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                Toast.show('¡Bienvenido a Nippon Delights!', 'success');
+            }, 500);
+        });
+        
+        // ==================== EFECTO DE CARGA INICIAL ====================
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.5s ease';
+        
+        console.log('⭐ Sistema de Gastronomía Japonesa inicializado correctamente');
+        console.log('📊 Visitantes hoy:', db.visitorCount);
+        console.log('👥 Usuarios registrados:', db.users.length);
+        console.log('🛍️ Productos en carrito:', db.cart.length);
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html
